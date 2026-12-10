@@ -7,7 +7,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Shooter {
 
     // Shooter constants
-    private final DcMotorEx shooterMotor;
+    private final DcMotorEx leftShooterMotor;
+    private final DcMotorEx rightShooterMotor;
+
     final double shooterPower = 0.8;
 
     // states
@@ -20,9 +22,11 @@ public class Shooter {
 
     // constructor
     public Shooter(HardwareMap hwMap) {
-        shooterMotor = hwMap.get(DcMotorEx.class, "shooterMotor");
+        leftShooterMotor = hwMap.get(DcMotorEx.class, "leftShooter");
+        rightShooterMotor = hwMap.get(DcMotorEx.class, "rightShooter");
 
-        shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        rightShooterMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        leftShooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     // setter methods
@@ -38,15 +42,17 @@ public class Shooter {
 
         switch (currentState) {
             case SHOOTING:
-                shooterMotor.setPower(shooterPower);
+                leftShooterMotor.setPower(shooterPower);
+                rightShooterMotor.setPower(shooterPower);
             case NOT_SHOOTING:
-                shooterMotor.setPower(0);
+                leftShooterMotor.setPower(0);
+                rightShooterMotor.setPower(0);
         }
 
     }
 
     public void stop() {
-        shooterMotor.setPower(0);
+        leftShooterMotor.setPower(0);
     }
 
 
