@@ -10,7 +10,7 @@ public class Shooter {
     private final DcMotorEx leftShooterMotor;
     private final DcMotorEx rightShooterMotor;
 
-    final double shooterPower = 0.8;
+    final double shooterPower = 0.65;
 
     // states
     private enum ShootingState {
