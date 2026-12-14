@@ -17,7 +17,7 @@ public class Main extends OpMode {
     Bot bot;
 
     public void init() {
-        bot = new Bot(hardwareMap);
+        bot = new Bot(hardwareMap, telemetry);
     }
 
     public void loop() {
@@ -25,7 +25,7 @@ public class Main extends OpMode {
         bot.driveTrain.setDrivePower(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
         // intake
-        if (gamepad2.left_trigger_pressed) {
+        if (gamepad1.left_trigger_pressed) {
             bot.intake.turnIntakeOn();
         } else if (gamepad1.left_bumper) {
             bot.intake.turnOuttakeOn();
@@ -34,7 +34,7 @@ public class Main extends OpMode {
         }
 
         // shooter
-        if (gamepad2.right_trigger_pressed) {
+        if (gamepad1.right_trigger_pressed) {
             bot.shooter.turnShooterOn();
         } else {
             bot.shooter.turnShooterOff();
@@ -44,3 +44,4 @@ public class Main extends OpMode {
         bot.update();
     }
 }
+

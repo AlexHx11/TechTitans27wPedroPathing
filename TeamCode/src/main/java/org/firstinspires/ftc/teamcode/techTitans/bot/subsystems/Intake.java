@@ -5,12 +5,16 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 public class Intake {
 
     // intake motor
-    private final DcMotorEx intakeMotor;
-    private static final double intakePower = 0.5;
-    private static final double outtakePower = 0.3;
+    public final DcMotorEx intakeMotor;
+    private final double intakePower = 0.75;
+    private final double outtakePower = -0.75;
+    public double seeableVar;
+    Telemetry telemetry;
 
     // states
     private enum IntakeState {
@@ -18,10 +22,11 @@ public class Intake {
         INTAKE_OFF,
         OUTTAKE_ON
     }
-    private IntakeState currState = IntakeState.INTAKE_OFF;
+    public IntakeState currState = IntakeState.INTAKE_OFF;
 
-    public Intake(HardwareMap hwMap) {
+    public Intake(HardwareMap hwMap, Telemetry telemetry) {
         intakeMotor = hwMap.get(DcMotorEx.class, "intakeMotor");
+        this.telemetry = telemetry;
 
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
@@ -35,15 +40,21 @@ public class Intake {
 
     // Update
     public void update() {
+
         switch (currState) {
             case INTAKE_ON:
                 intakeMotor.setPower(intakePower);
+                telemetry.addData("case intake power: ", intakePower);
+                seeableVar = intakePower;
+                break;
 
-            case OUTTAKE_ON:
+           case OUTTAKE_ON:
                 intakeMotor.setPower(outtakePower);
+                break;
 
             case INTAKE_OFF:
                 intakeMotor.setPower(0);
+                break;
         }
     }
 

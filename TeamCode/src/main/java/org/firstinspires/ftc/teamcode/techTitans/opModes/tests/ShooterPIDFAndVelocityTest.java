@@ -111,7 +111,7 @@ public class ShooterPIDFAndVelocityTest extends LinearOpMode {
             if (dpadLeft && !prevDpadLeft) { kF = Math.max(0.0, kF - 0.5); changed = true; }
 
             if (lb && !prevLb) { targetVelocity = Math.max(0.0, targetVelocity - 100.0); }
-            if (rb && !prevRb) { targetVelocity += 100.0; }
+            if (rb && !prevRb) { targetVelocity += 25.0; }
 
             if (changed) {
                 applyPidf();

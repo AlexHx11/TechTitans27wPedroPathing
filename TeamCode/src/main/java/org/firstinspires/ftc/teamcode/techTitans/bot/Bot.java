@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.techTitans.bot;
 
+
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.techTitans.bot.subsystems.DriveTrain;
 import org.firstinspires.ftc.teamcode.techTitans.bot.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.techTitans.bot.subsystems.Shooter;
@@ -18,9 +20,9 @@ public class Bot {
     public final Shooter shooter;
 
     // Constructor passes hwMap into subsystems
-    public Bot(HardwareMap hwMap) {
+    public Bot(HardwareMap hwMap, Telemetry telemetry) {
         driveTrain = new DriveTrain(hwMap);
-        intake = new Intake(hwMap);
+        intake = new Intake(hwMap, telemetry);
         shooter = new Shooter(hwMap);
     }
 

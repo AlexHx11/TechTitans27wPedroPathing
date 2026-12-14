@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.techTitans.bot.subsystems;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -9,8 +10,10 @@ public class Shooter {
     // Shooter constants
     private final DcMotorEx leftShooterMotor;
     private final DcMotorEx rightShooterMotor;
+    private final DcMotorEx intakeMotor;
 
-    final double shooterPower = 0.65;
+    final double shooterVelocity = 850;
+    final double intakePower = 0.8;
 
     // states
     private enum ShootingState {
@@ -24,9 +27,16 @@ public class Shooter {
     public Shooter(HardwareMap hwMap) {
         leftShooterMotor = hwMap.get(DcMotorEx.class, "leftShooter");
         rightShooterMotor = hwMap.get(DcMotorEx.class, "rightShooter");
+        intakeMotor = hwMap.get(DcMotorEx.class, "intakeMotor");
 
         rightShooterMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         leftShooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        leftShooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightShooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        leftShooterMotor.setVelocityPIDFCoefficients(7.105, 0, 0, 14.051);
+        rightShooterMotor.setVelocityPIDFCoefficients(7.105, 0, 0, 14.051);
     }
 
     // setter methods
@@ -41,12 +51,17 @@ public class Shooter {
     public void update() {
 
         switch (currentState) {
+
             case SHOOTING:
-                leftShooterMotor.setPower(shooterPower);
-                rightShooterMotor.setPower(shooterPower);
+                leftShooterMotor.setVelocity(shooterVelocity);
+                rightShooterMotor.setVelocity(shooterVelocity);
+                intakeMotor.setPower(intakePower);
+
             case NOT_SHOOTING:
                 leftShooterMotor.setPower(0);
                 rightShooterMotor.setPower(0);
+                intakeMotor.setPower(0);
+
         }
 
     }
